@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "lithium_extra_extra",
+  "version": "${version}",
+  "name": "Lithium Extra Extra",
+  "description": "A client-side Minecraft utility mod for Fabric.",
+  "authors": [
+    "LucaLPGTheDev"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.lucalpg.lithiumextraextra.LithiumExtraExtra"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
