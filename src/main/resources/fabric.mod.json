@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "lithium_extra_extra",
   "version": "${version}",
-  "name": "Lithium Extra Extra",
+  "name": "Lithium Extra++",
   "description": "Client-side minecart and rail telemetry for Minecraft 1.21.11.",
   "environment": "client",
   "entrypoints": {
@@ -15,5 +15,6 @@
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": ">=0.141.7"
-  }
+  },
+  "icon": "assets/lithium_extra_extra/icon.png"
 }
