@@ -5,4 +5,4 @@ pluginManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Lithium-Extra-Extra-1.21.11"
+rootProject.name = "Lithium-Extra-Plus-Plus"
