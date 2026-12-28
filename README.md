@@ -1,11 +1,11 @@
-# Lithium-Extra-Extra-1.21.11
+# Lithium Extra++
 
 A Fabric client mod for Minecraft Java Edition 1.21.11.
 
 ## Requirements
 
 - Java 21
-- Gradle 8.14 or newer
+- Gradle 9.2.0 or newer
 - Minecraft 1.21.11
 - Fabric Loader 0.18.4+
 - Fabric API 0.141.7+1.21.11
