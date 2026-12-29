@@ -1,7 +1,6 @@
 package dev.lucalpg.lithiumextra.module;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 
 public abstract class ClientModule {
     private final String name;
@@ -25,12 +24,6 @@ public abstract class ClientModule {
         if (enabled) onEnable(client);
         else onDisable(client);
 
-        if (client.player != null) {
-            client.player.displayClientMessage(
-                    Component.literal("[Lithium Extra] " + name + (enabled ? " enabled" : " disabled")),
-                    false
-            );
-        }
     }
 
     protected void onEnable(Minecraft client) {}

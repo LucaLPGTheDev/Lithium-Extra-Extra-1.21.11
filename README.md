@@ -22,7 +22,7 @@ The remapped mod JAR is written to `build/libs/`.
 
 ## Controls
 
-- **Open Debug Menu**: default Ä key position on a German QWERTZ keyboard (GLFW semicolon key); toggles the Cart module.
+- **Open Debug**: default Ä key position on a German QWERTZ keyboard (GLFW semicolon key); toggles the Cart module.
 - **Cycle Diagnostic Display**: F8; cycles through FULL, COMPACT, and PLAYER_ONLY layouts.
 
 ## Diagnostics

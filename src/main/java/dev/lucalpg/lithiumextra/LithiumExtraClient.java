@@ -17,7 +17,7 @@ public final class LithiumExtraClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         KeyMapping toggleModules = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-                "key.lithium_extra_extra.open_debug_menu",
+                "key.lithium_extra_extra.open_debug",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_SEMICOLON,
                 KeyMapping.Category.MISC
