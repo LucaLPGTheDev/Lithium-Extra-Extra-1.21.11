@@ -1,3 +1,4 @@
+
 package com.shadowslice.autotntcart;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -33,7 +34,7 @@ public class AutoTntCartClient implements ClientModInitializer {
                 "key.autotntcart.trigger",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_APOSTROPHE,
-                "category.autotntcart"
+                KeyMapping.Category.MISC
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -101,12 +102,22 @@ public class AutoTntCartClient implements ClientModInitializer {
             }
         }
 
-        if (bowSlot < 0) { sendMsg(client, "autotntcart.message.no_bow"); return; }
-        if (railSlot < 0) { sendMsg(client, "autotntcart.message.no_rail"); return; }
-        if (cartSlot < 0) { sendMsg(client, "autotntcart.message.no_cart"); return; }
+        if (bowSlot < 0) {
+            sendMsg(client, "autotntcart.message.no_bow");
+            return;
+        }
+        if (railSlot < 0) {
+            sendMsg(client, "autotntcart.message.no_rail");
+            return;
+        }
+        if (cartSlot < 0) {
+            sendMsg(client, "autotntcart.message.no_cart");
+            return;
+        }
 
         boolean creative = player.isCreative();
         boolean infinite = EnchantHelper.hasInfinity(player.level(), inv.getItem(bowSlot));
+
         if (!creative && !infinite && !hasArrowInInventory(inv)) {
             sendMsg(client, "autotntcart.message.no_arrow");
             return;
@@ -116,28 +127,35 @@ public class AutoTntCartClient implements ClientModInitializer {
         final int selectedRailSlot = railSlot;
         final int selectedCartSlot = cartSlot;
 
-        int originalSlot = inv.selected;
+        int originalSlot = inv.getSelectedSlot();
+
         running = true;
         ClientActionScheduler.clear();
 
         ClientActionScheduler.schedule(0, () -> {
-            inv.selected = selectedBowSlot;
+            inv.setSelectedSlot(selectedBowSlot);
             client.options.keyUse.setDown(true);
         });
+
         ClientActionScheduler.schedule(4, () -> client.options.keyUse.setDown(false));
-        ClientActionScheduler.schedule(5, () -> inv.selected = selectedRailSlot);
+
+        ClientActionScheduler.schedule(5, () -> inv.setSelectedSlot(selectedRailSlot));
+
         ClientActionScheduler.schedule(6, () -> placeBlock(client));
-        ClientActionScheduler.schedule(7, () -> inv.selected = selectedCartSlot);
+
+        ClientActionScheduler.schedule(7, () -> inv.setSelectedSlot(selectedCartSlot));
+
         ClientActionScheduler.schedule(8, () -> placeBlock(client));
 
         ClientActionScheduler.schedule(10, () -> {
-            inv.selected = originalSlot;
+            inv.setSelectedSlot(originalSlot);
             running = false;
         });
     }
 
     private static void placeBlock(Minecraft client) {
         if (client.gameMode == null || client.player == null) return;
+
         if (client.hitResult instanceof BlockHitResult hit) {
             client.gameMode.useItemOn(client.player, InteractionHand.MAIN_HAND, hit);
         }
@@ -151,14 +169,19 @@ public class AutoTntCartClient implements ClientModInitializer {
     private static boolean hasArrowInInventory(Inventory inv) {
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
+
             if (s.is(Items.ARROW) || s.is(Items.TIPPED_ARROW)
-                    || s.is(Items.SPECTRAL_ARROW)) return true;
+                    || s.is(Items.SPECTRAL_ARROW)) {
+                return true;
+            }
         }
+
         return false;
     }
 
     private static void sendMsg(Minecraft client, String key) {
         if (!AutoTntCartConfig.get().showMessages) return;
+
         if (client.player != null) {
             client.player.displayClientMessage(Component.translatable(key), true);
         }
