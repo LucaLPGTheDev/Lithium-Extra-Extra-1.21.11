@@ -57,7 +57,6 @@ public class AutoTntCartClient implements ClientModInitializer {
             return;
         }
 
-        // 判断服务端是否支持我们的自定义包
         boolean serverAvailable = ClientPlayNetworking.canSend(AutoTntCartPayload.ID);
 
         boolean useServer;
@@ -84,9 +83,6 @@ public class AutoTntCartClient implements ClientModInitializer {
         }
     }
 
-    // ============================================================
-    // 客户端模拟：切弓 → 拉弓 → 射箭 → 切铁轨 → 放 → 切矿车 → 放
-    // ============================================================
     private static void startClientSimulation(Minecraft client) {
         LocalPlayer player = client.player;
         if (player == null) return;
@@ -116,32 +112,24 @@ public class AutoTntCartClient implements ClientModInitializer {
             return;
         }
 
+        final int selectedBowSlot = bowSlot;
+        final int selectedRailSlot = railSlot;
+        final int selectedCartSlot = cartSlot;
+
         int originalSlot = inv.selected;
         running = true;
         ClientActionScheduler.clear();
 
-        // Tick 0：切到弓，按下右键（开始拉弓）
         ClientActionScheduler.schedule(0, () -> {
-            inv.selected = bowSlot;
+            inv.selected = selectedBowSlot;
             client.options.keyUse.setDown(true);
         });
-
-        // Tick 4：松开右键（射箭）
         ClientActionScheduler.schedule(4, () -> client.options.keyUse.setDown(false));
-
-        // Tick 5：切到铁轨
-        ClientActionScheduler.schedule(5, () -> inv.selected = railSlot);
-
-        // Tick 6：放置铁轨
+        ClientActionScheduler.schedule(5, () -> inv.selected = selectedRailSlot);
         ClientActionScheduler.schedule(6, () -> placeBlock(client));
-
-        // Tick 7：切到 TNT 矿车
-        ClientActionScheduler.schedule(7, () -> inv.selected = cartSlot);
-
-        // Tick 8：放置 TNT 矿车
+        ClientActionScheduler.schedule(7, () -> inv.selected = selectedCartSlot);
         ClientActionScheduler.schedule(8, () -> placeBlock(client));
 
-        // Tick 10：恢复原槽位
         ClientActionScheduler.schedule(10, () -> {
             inv.selected = originalSlot;
             running = false;
