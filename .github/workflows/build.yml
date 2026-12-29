@@ -21,11 +21,23 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
-      - name: capture build artifacts
+      - name: verify release jars
+        shell: bash
+        run: |
+          find . -type f -path '*/build/libs/*.jar' -print
+          find . -type f -path '*/build/libs/*-sources.jar' -print -quit | grep -q . || {
+            echo "No sources JAR was produced."
+            exit 1
+          }
+          find . -type f -path '*/build/libs/*.jar' -print -quit | grep -q . || {
+            echo "No mod JAR was produced."
+            exit 1
+          }
+      - name: upload JARs (downloaded as a ZIP)
         uses: actions/upload-artifact@v4
         with:
-          name: Lithium-Extra-Plus-JARs
+          name: Lithium-Extra-Plus-1.21.11
           path: |
-            build/libs/*.jar
             **/build/libs/*.jar
           if-no-files-found: error
+          compression-level: 0
