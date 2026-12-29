@@ -90,7 +90,7 @@ public class AutoTntCartReceiver {
         });
     }
 
-    // ---- 物品检查 ----
+    // ---- Item checks ----
 
     private static ItemStack findFlameBow(ServerPlayer player, Level world) {
         Inventory inv = player.getInventory();
@@ -141,7 +141,7 @@ public class AutoTntCartReceiver {
         return false;
     }
 
-    // ---- 消耗物品 ----
+    // ---- Item consumption ----
 
     private static void consumeRail(ServerPlayer p) {
         Inventory inv = p.getInventory();
@@ -179,10 +179,10 @@ public class AutoTntCartReceiver {
         }
     }
 
-    // ---- 射箭 ----
+    // ---- Arrow shooting ----
 
     private static void shootFlameArrow(ServerPlayer player, Vec3 target) {
-        Level world = player.level();
+        ServerLevel world = (ServerLevel) player.level();
 
         Vec3 from = player.getEyePosition();
         Vec3 dir = target.subtract(from).normalize();
@@ -192,7 +192,7 @@ public class AutoTntCartReceiver {
         arrow.setPos(from.x, from.y, from.z);
         arrow.shoot(dir.x, dir.y, dir.z, 1.2f, 0.0f);
         arrow.setRemainingFireTicks(100);
-        arrow.setPickupItemStack(ItemStack.EMPTY);
+        arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
         arrow.setOwner(player);
 
         world.addFreshEntity(arrow);
