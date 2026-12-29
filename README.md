@@ -22,16 +22,21 @@ The remapped mod JAR is written to `build/libs/`.
 
 ## Controls
 
-The keybind is displayed as **Open Debug Menu**. The default key uses the physical semicolon-key position: this is the Ä key on a German QWERTZ keyboard. Press it to toggle the registered modules.
+- **Open Debug Menu**: default Ä key position on a German QWERTZ keyboard (GLFW semicolon key); toggles the Cart module.
+- **Cycle Diagnostic Display**: F8; cycles through FULL, COMPACT, and PLAYER_ONLY layouts.
 
-## Included
+## Diagnostics
 
-- Central module registration and enable/disable lifecycle.
-- Cart telemetry while riding a minecart: position, velocity, and nearby rail block coordinates.
-- Rail detection using the vanilla rail block tag.
-- One client tick event registration and one shared toggle keybind.
+When the Cart module is enabled, the HUD displays the selected diagnostic layout:
 
-Projectile tracking, combat automation, and ignition automation are not part of this implementation.
+- Player XYZ coordinates.
+- Minecart riding status and minecart XYZ coordinates.
+- Minecart velocity.
+- Rail detection status and the nearest rail block coordinates.
+
+Rail lookup searches a 5x3x5 block region around the minecart and selects the closest rail block center. The HUD uses Fabric's HudElementRegistry API. A single client tick event handles module updates and both keybinds.
+
+This project provides read-only diagnostics. It does not automate combat or explosive placement.
 
 ## License
 
