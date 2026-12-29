@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "autotntcart",
   "version": "${version}",
-  "name": "AutoTntCart",
+  "name": "Lithium Extra+",
   "description": "One-click instant TNT minecart trick — works on any server",
   "authors": ["ShadowSlice"],
   "license": "MIT",
