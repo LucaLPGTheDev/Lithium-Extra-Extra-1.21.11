@@ -11,7 +11,7 @@ plugins {
     id 'dev.kikugie.stonecutter' version '0.8.+'
 }
 
-rootProject.name = "AutoTntCart"
+rootProject.name = "Lithium Extra+"
 
 stonecutter {
     create(rootProject) {
