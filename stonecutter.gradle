@@ -3,4 +3,4 @@ plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.17.20' apply false
 }
 
-stonecutter.active("1.21.1")
+stonecutter.active("1.21.11")
