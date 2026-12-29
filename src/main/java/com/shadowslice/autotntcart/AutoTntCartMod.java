@@ -4,7 +4,7 @@ import com.shadowslice.autotntcart.network.AutoTntCartPayload;
 import com.shadowslice.autotntcart.network.AutoTntCartReceiver;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,7 +19,7 @@ public class AutoTntCartMod implements ModInitializer {
         LOGGER.info("AutoTntCart initialized");
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 }
