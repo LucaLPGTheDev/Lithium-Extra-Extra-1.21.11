@@ -32,7 +32,7 @@ public class AutoTntCartClient implements ClientModInitializer {
         triggerKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.autotntcart.trigger",
                 InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_C,
+                GLFW.GLFW_KEY_APOSTROPHE,
                 "category.autotntcart"
         ));
 
