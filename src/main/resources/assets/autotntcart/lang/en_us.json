@@ -32,7 +32,7 @@
   "autotntcart.message.no_bow": "Need a bow with Flame enchantment in hotbar",
   "autotntcart.message.no_rail": "Need a rail in hotbar",
   "autotntcart.message.no_cart": "Need a TNT minecart in hotbar",
-  "autotntntcart.message.no_arrow": "Need at least one arrow in inventory",
+  "autotntcart.message.no_arrow": "Need at least one arrow in inventory",
   "autotntcart.message.no_place": "Cannot place here",
   "autotntcart.message.aim_block": "Please aim at a block",
   "autotntcart.message.server_unavailable": "Server mode unavailable — mod not installed on server",
